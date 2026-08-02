@@ -34,13 +34,27 @@ dotnet build src/TOfont.WinUI/TOfont.WinUI.csproj -p:Platform=x64
 
 > 构建前若应用正在运行，需先结束进程，否则 exe 被占用会导致构建失败。
 
-## 发布
+## 下载与发布
 
-推送 `v*` 格式的 tag 即触发 GitHub Actions 自动构建发布：
+### 产物（每次发布 3 个）
+
+| 文件 | 说明 | 适合 |
+|---|---|---|
+| `TOfont-setup-{ver}.exe` | 安装版，含 .NET 运行时 | 双击即装，小白友好 |
+| `TOfont-setup-nofx-{ver}.exe` | 安装版，不含 .NET 运行时 | 体积小，需装 .NET 9 桌面运行时 |
+| `TOfont-win-x64.zip` | 绿色版，含 .NET 运行时 | 解压即用，免安装免卸载 |
+
+### 升级
+
+新版安装包直接覆盖安装，配置保留，运行中会自动提示关闭。
+
+### 开发者发布
+
+推送 `v*` 格式的 tag 即触发 GitHub Actions 并行构建自动发布：
 
 ```bash
-git tag v1.0.2 && git push origin v1.0.2
+git tag v1.0.5 && git push origin v1.0.5
 ```
 
-产物：`TOfont-win-x64.zip`（自包含，免装 .NET 运行时）。
+两个构建任务（含/不含 .NET 运行时）并行执行，完成后统一发布。
 
