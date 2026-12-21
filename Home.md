@@ -4,6 +4,8 @@
 
 ## 工具
 
+> MCP 管理与逻辑分析仪为可选高级功能，默认隐藏：在「设置 → 关于 → 高级功能」输入作弊码 `TOFONT-PRO` 解锁后，到「设置 → 高级功能」用开关分别启用。
+
 ### 🅰️ 字模提取
 - 文字取模 / 图片取模 / 字体库生成 / 字库导入
 - 逐行 / 逐列 / 逐行进位 / 逐列进位 4 种扫描模式
@@ -15,13 +17,13 @@
 - **Shell 终端** — 类 PuTTY 交互式终端：行模式（回车发送、↑↓ 命令历史）、字符直通模式、仿真终端（退格 / 回车覆盖 / ANSI 转义解析）、信号发送（Ctrl+C / Ctrl+D / Ctrl+Z）
 - USB 拔插自动检测，端口列表自动刷新；离开页面自动关闭串口释放资源
 
-### 🧩 MCP 管理
+### 🧩 MCP 管理（高级功能）
 - 管理 stdio 类型的 MCP Server 配置（Command / Args / WorkingDirectory / 环境变量），配置持久化到 `%LocalAppData%\TOfont\mcps.json`
 - 启动 / 停止会话，列出并调用服务器暴露的工具，查看进程 stderr 日志
 - 与逻辑分析仪页共享同名配置的会话（同一子进程）；配置损坏时自动备份并回退
 
-### 📊 逻辑分析仪（DLA-16）
-- 通过 MCP 连接 FNIRSI DLA-16（需先在「MCP 管理」配置 `dla-16` 对应的 Python MCP 服务）
+### 📊 逻辑分析仪（DLA-16，高级功能）
+- 启用时自动启用 MCP 管理，并在 MCP 配置中同步 `dla-16` 配置（已有配置不覆盖）；连接 FNIRSI DLA-16 前需按本机环境完善该配置
 - 连接 / 断开（带超时可取消）、Ping、设备信息、状态查询
 - 单通道（CH0~CH15）采集、自动刷新、通道高低电平占比统计
 - 导出 CSV / VCD；仅提供真机验证过的采样率档位（当前为 10 MHz）
@@ -64,7 +66,7 @@ dotnet build src/TOfont.WinUI/TOfont.WinUI.csproj -p:Platform=x64
 推送 `v*` 格式的 tag 即触发 GitHub Actions 并行构建自动发布：
 
 ```bash
-git tag v1.0.5 && git push origin v1.0.5
+git tag v1.0.8 && git push origin v1.0.8
 ```
 
 两个构建任务（含/不含 .NET 运行时）并行执行，完成后统一发布。
