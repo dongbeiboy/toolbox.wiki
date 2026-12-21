@@ -59,14 +59,14 @@ dotnet build src/TOfont.WinUI/TOfont.WinUI.csproj -p:Platform=x64
 
 ### 升级
 
-新版安装包直接覆盖安装，配置保留，运行中会自动提示关闭。
+新版安装包直接覆盖安装，配置保留，运行中会自动提示关闭。已安装旧版本时，升级开始前会弹出确认提示，并可在「选择目标位置」页更改安装目录（更换目录时会先静默卸载旧版本）。
 
 ### 开发者发布
 
 推送 `v*` 格式的 tag 即触发 GitHub Actions 并行构建自动发布：
 
 ```bash
-git tag v1.0.8 && git push origin v1.0.8
+git tag v1.0.9 && git push origin v1.0.9
 ```
 
 两个构建任务（含/不含 .NET 运行时）并行执行，完成后统一发布。
