@@ -165,3 +165,4 @@ TOfont.Cli.exe svd codegen --input chip.svd --peripheral USART1 --register CR1 -
 - HTTP 传输不支持 `Transfer-Encoding: chunked`，也不提供 GET SSE 长连接/鉴权/会话；
 - 串口 MCP 工具使用独立 `SerialPortCliSession`，与串口页面和 8765 端口的 CLI 服务互不共享；同一 COM 口同时打开会由底层返回冲突错误。
 - 工具结果字符上限 2,000,000；内联数据 256 KiB、图片 32 MiB、固件/SVD 文件 64 MiB 等上限会在校验中给出明确错误。
+- `crc_compute` 的 `action=append` 结果过大时不内联返回 `outputHex`，可用 `output` 参数写入文件（配合 `overwrite`）；`serial_read` 的 text 模式跨调用保留多字节字符解码状态，串口未打开时直接返回错误；`firmware_transform` 的 `pad` / `fill_holes` 会在分配内存前按 64 MiB 输出上限校验。
